@@ -1,0 +1,157 @@
+﻿<Page x:Class="MyFinancesInfo.Views.StaticTransictionView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:MyFinancesInfo.Views"
+      mc:Ignorable="d"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="StaticTransictionView">
+
+    <Grid Background="White">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="Powrót"
+                Command="{Binding BacktoMainWindowCommand}"
+                Width="100"
+                Height="25"
+                Margin="5"/>
+
+        <ScrollViewer Grid.Column="1"
+                      Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Margin="10">
+
+                <!-- STATYSTYKI -->
+                <TextBlock Text="Statystyki:"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="5"
+                           TextAlignment="Center"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Grid.Column="0"
+                               Text="{Binding Earnings, 
+                               StringFormat='Przychód: {0:N2} zł'}"
+                               TextAlignment="Center"
+                               Foreground="Green"
+                               Margin="5,5,5,5"/>
+
+                    <TextBlock Grid.Column="1"
+                           Text="{Binding Outgoings, 
+                           StringFormat='Wydatki: {0:N2} zł'}"
+                           TextAlignment="Center"
+                           Foreground="Red"
+                           Margin="5,5,5,5" />
+
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding Balance, 
+                               StringFormat='Saldo: {0:N2} zł'}"
+                               TextAlignment="Center" 
+                               Margin="5,5,5,5"/>
+
+                    <TextBlock 
+                               Grid.Column="0"
+                               Grid.Row="1"
+                               Text="Miesięczne:"
+                               TextAlignment="Center"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Grid.ColumnSpan="3"
+                               Margin="5,5,5,5"/>
+
+                    <ItemsControl Grid.Row="2"
+                                  Grid.Column="0"
+                                  Grid.ColumnSpan="3"
+                                  HorizontalAlignment="Center"
+                                  ItemsSource="{Binding MonthCashData}">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <StackPanel Width="120"
+                                            Margin="5">
+
+                                    <StackPanel Orientation="Horizontal"
+                                                Height="200"
+                                                VerticalAlignment="Bottom"
+                                                HorizontalAlignment="Center">
+
+                                        <Rectangle Width="35"
+                                                   Height="{Binding EarningsHeight}"
+                                                   Fill="Green"
+                                                   VerticalAlignment="Bottom"
+                                                   Margin="5"/>
+
+                                        <Rectangle Width="35"
+                                                   Height="{Binding OutgoingsHeight}"
+                                                   Fill="Red"
+                                                   VerticalAlignment="Bottom"
+                                                   Margin="5"/>
+
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding Month}"
+                                               TextAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               Margin="5"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </Grid>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="5">
+
+                    <Rectangle Width="12"
+                               Height="12"
+                               Fill="Green"/>
+
+                    <TextBlock Text=" Przychody"
+                               Margin="5,0,15,0"/>
+
+                    <Rectangle Width="12"
+                               Height="12"
+                               Fill="Red"/>
+
+                    <TextBlock Text=" Wydatki"
+                                Margin="5,0,0,0"/>
+
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
